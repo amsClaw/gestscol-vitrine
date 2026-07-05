@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GestScol — Logiciel de gestion scolaire pour écoles en Guinée</title>
+  <meta name="description" content="GestScol : gérez vos élèves, notes, présences, paiements et finances simplement. Logiciel en ligne pour écoles privées en Guinée.">
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #0f3a8e;
+      --primary-light: #e8f0fe;
+      --accent: #f59e0b;
+      --green: #059669;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --white: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.8em; font-weight: 800; margin-bottom: 16px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.2em; max-width: 650px; margin: 0 auto 30px; opacity: 0.9; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05em;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--gray-900);
+    }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary);
+      margin-left: 12px;
+    }
+    .hero-buttons { margin-top: 10px; }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8em; }
+      .hero p { font-size: 1em; }
+      .btn-secondary { margin-left: 0; margin-top: 12px; }
+      .hero-buttons { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    }
+
+    /* Sections */
+    section { padding: 70px 0; }
+    section:nth-child(even) { background: var(--gray-50); }
+    .section-title {
+      text-align: center;
+      font-size: 2em;
+      font-weight: 700;
+      margin-bottom: 50px;
+      color: var(--gray-900);
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+    .feature-icon {
+      font-size: 2em;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 { font-size: 1.15em; margin-bottom: 10px; color: var(--gray-900); }
+    .feature-card p { color: var(--gray-600); font-size: 0.95em; }
+
+    /* Pourquoi */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .why-item {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px;
+      border-left: 4px solid var(--primary);
+    }
+    .why-item h3 { font-size: 1.1em; margin-bottom: 8px; }
+
+    /* Pricing */
+    .pricing-card {
+      max-width: 400px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .pricing-card.highlight {
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(26,86,219,0.12);
+    }
+    .price { font-size: 3em; font-weight: 800; color: var(--gray-900); }
+    .price span { font-size: 0.35em; font-weight: 400; color: var(--gray-600); }
+    .pricing-card ul {
+      list-style: none;
+      margin: 24px 0;
+      text-align: left;
+    }
+    .pricing-card li {
+      padding: 8px 0;
+      color: var(--gray-600);
+    }
+    .pricing-card li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      text-align: center;
+    }
+    .cta-section h2 { font-size: 2em; margin-bottom: 16px; }
+    .cta-section p { font-size: 1.1em; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--gray-600);
+      font-size: 0.9em;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* Testimonial placeholder */
+    .testimonial {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      font-style: italic;
+      color: var(--gray-600);
+      font-size: 1.1em;
+      padding: 20px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+    }
+    .testimonial strong { color: var(--gray-800); font-style: normal; }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .contact-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1em;
+      padding: 8px 16px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .contact-links a:hover { background: rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🇬🇳 Conçu pour les écoles en Guinée</div>
+    <h1>Gest<span>Scol</span></h1>
+    <p>Le logiciel simple et accessible pour gérer votre école au quotidien.<br>Élèves, notes, présences, paiements, finances — tout en un endroit.</p>
+    <div class="hero-buttons">
+      <a href="#essai" class="btn btn-primary">Essai gratuit 1 mois</a>
+      <a href="#fonctionnalites" class="btn btn-secondary">Voir les fonctionnalités</a>
+    </div>
+  </div>
+</section>
+
+<!-- Fonctionnalités -->
+<section id="fonctionnalites">
+  <div class="container">
+    <h2 class="section-title">Tout ce qu'il faut pour gérer votre école</h2>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Gestion des élèves</h3>
+        <p>Fiches complètes avec photo, parents, statut de scolarité et historique. Import et export Excel.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Notes et bulletins</h3>
+        <p>Saisie des notes avec coefficients, moyennes automatiques, bulletins imprimables par période.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Présences et retards</h3>
+        <p>Appel par classe et par jour, synthèse, export mensuel. Historique visible sur la fiche élève.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>Enseignants et matières</h3>
+        <p>Affectation des matières par classe et par enseignant. Chacun voit ses élèves et ses saisies.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Paiements et finances</h3>
+        <p>Suivi des frais scolaires, grille tarifaire, situation financière par élève, reçus et relances.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Accessible partout</h3>
+        <p>Connectez-vous depuis n'importe quel appareil : ordinateur, tablette, téléphone. Pas d'installation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Pourquoi GestScol -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Pourquoi choisir GestScol ?</h2>
+    <div class="why-grid">
+
+      <div class="why-item">
+        <h3>🎯 Simple à prendre en main</h3>
+        <p>Pas de formation pendant des semaines. Vos secrétaires et enseignants l'utilisent dès le premier jour.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>🌍 Fait pour la Guinée</h3>
+        <p>Conçu et testé avec une école guinéenne. Cycles, frais, structuration adaptés au contexte local.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>🔒 Vos données sont sûres</h3>
+        <p>Hébergement sécurisé, sauvegardes automatiques. Vos données ne quittent pas le territoire.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>💡 Évolutif</h3>
+        <p>Les fonctionnalités s'ajoutent au fil du temps, sans que vous ayez à réinstaller quoi que ce soit.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>📞 Support réactif</h3>
+        <p>Un problème ? On vous répond rapidement. Par WhatsApp, email ou téléphone.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>🔄 Mises à jour incluses</h3>
+        <p>Pas de version obsolète. Les améliorations sont déployées automatiquement, sans action de votre part.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Témoignage -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Ce qu'en disent les utilisateurs</h2>
+    <div class="testimonial">
+      <p>"Avant, on faisait tout sur papier et Excel. Maintenant, tout est centralisé. Je vois en un coup d'œil où en est chaque élève, qui a payé, qui manque. C'est un vrai gain de temps."</p>
+      <br>
+      <p>— <strong>Directrice d'école, Conakry</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- Prix -->
+<section id="tarifs">
+  <div class="container">
+    <h2 class="section-title">Un tarif unique et transparent</h2>
+    <div class="pricing-card highlight">
+      <div class="price">50 € <span>/ mois</span></div>
+      <p style="color: var(--gray-600); margin: 10px 0 20px;">Par établissement, tout compris</p>
+      <ul>
+        <li>Toutes les fonctionnalités</li>
+        <li>Élèves, notes, présences, paiements, finances</li>
+        <li>Hébergement et maintenance inclus</li>
+        <li>Mises à jour automatiques</li>
+        <li>Sauvegardes régulières</li>
+        <li>Support par WhatsApp et email</li>
+        <li>Pas de frais d'installation</li>
+        <li>Pas d'engagement de durée</li>
+      </ul>
+      <a href="#essai" class="btn btn-primary" style="display: inline-block;">Essai gratuit 1 mois</a>
+    </div>
+  </div>
+</section>
+
+<!-- Essai gratuit -->
+<section id="essai">
+  <div class="container" style="text-align: center;">
+    <h2 class="section-title">Essayez gratuitement pendant 1 mois</h2>
+    <p style="max-width: 600px; margin: 0 auto 20px; color: var(--gray-600);">
+      Testez toutes les fonctionnalités avec une classe et un niveau. Aucune carte bancaire demandée.
+      Si vous êtes satisfait, vous passez à l'abonnement. Sinon, vous arrêtez, c'est tout.
+    </p>
+    <p style="font-weight: 700; color: var(--primary); margin-bottom: 20px;">
+      👉 Limité à 1 classe pendant l'essai — testez, puis adoptez pour tout l'établissement.
+    </p>
+    <p style="color: var(--gray-600);">
+      Intéressé ? Contactez-nous pour démarrer votre essai :
+    </p>
+    <div style="margin-top: 16px; font-size: 1.1em;">
+      <p><strong>📧 Email :</strong> [votre email]</p>
+      <p><strong>💬 WhatsApp :</strong> [votre numéro]</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2>Prêt à simplifier la gestion de votre école ?</h2>
+    <p>Prenez 5 minutes pour discuter avec nous. On vous montre l'outil, vous décidez.</p>
+    <a href="#essai" class="btn btn-primary">Démarrer l'essai gratuit</a>
+    <div class="contact-links">
+      <a href="#">💬 WhatsApp</a>
+      <a href="#">📧 Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>GestScol — Logiciel de gestion scolaire pour écoles en Guinée</p>
+    <p style="margin-top: 8px;">© 2026 — Tous droits réservés</p>
+  </div>
+</footer>
+
+</body>
+</html>
